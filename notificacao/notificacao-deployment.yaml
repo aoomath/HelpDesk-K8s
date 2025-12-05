@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notificacao-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: notificacao
+  template:
+    metadata:
+      labels:
+        app: notificacao
+    spec:
+      containers:
+        - name: notificacao
+          image: matheusferr/notificacao-service:latest
+          ports:
+            - containerPort: 8083
+          env:
+            - name: EMAIL_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: notificacao-secret
+                  key: email-username
+
+            - name: EMAIL_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: notificacao-secret
+                  key: email-password
+
+

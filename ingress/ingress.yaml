@@ -1,0 +1,34 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: api-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /$1
+spec:
+  rules:
+    - host: localhost
+      http:
+        paths:
+          - path: /usuario/?(.*)
+            pathType: Prefix
+            backend:
+              service:
+                name: usuario-service
+                port:
+                  number: 8081
+
+          - path: /chamado/?(.*)
+            pathType: Prefix
+            backend:
+              service:
+                name: chamado-service
+                port:
+                  number: 8083
+
+          - path: /notificacao/?(.*)
+            pathType: Prefix
+            backend:
+              service:
+                name: notificacao-service
+                port:
+                  number: 8082

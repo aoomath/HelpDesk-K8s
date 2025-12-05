@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chamado-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: chamado
+  template:
+    metadata:
+      labels:
+        app: chamado
+    spec:
+      containers:
+        - name: chamado
+          image: matheusferr/chamado-service:latest
+          ports:
+            - containerPort: 8081

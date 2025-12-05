@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres-usuario
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: postgres-usuario
+  template:
+    metadata:
+      labels:
+        app: postgres-usuario
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:17-alpine
+          ports:
+            - containerPort: 5432   # dentro do container é sempre 5432
+          env:
+            - name: POSTGRES_USER
+              value: "postgres"
+            - name: POSTGRES_PASSWORD
+              value: "123456"
+            - name: POSTGRES_DB
+              value: "Usuario"
+          volumeMounts:
+            - mountPath: /var/lib/postgresql/data
+              name: pgdata-usuario
+      volumes:
+        - name: pgdata-usuario
+          persistentVolumeClaim:
+            claimName: pvc-postgres-usuario
