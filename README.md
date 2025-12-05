@@ -1,19 +1,5 @@
 # 🧩 HelpDesk — Sistema de Gerenciamento de Chamados
 
-## Sumário
-
-- [Visão Geral](#⚡-visão-geral-dos-microsserviços)
-- [Usuário Service](#👤-usuário-service)
-- [Chamado Service](#📝-chamado-service)
-- [Notificação Service](#📧-notificação-service)
-- [Tecnologias Principais](#🏗️-tecnologias-principais)
-- [Kubernetes / Docker](#☸️-kubernetes--docker)
-- [Fluxo Geral da Aplicação](#🔄-fluxo-geral-da-aplicação)
-- [Licença](#📄-licença)
-- [Autor](#✨-autor)
-
----
-
 O **HelpDesk** é um sistema de gestão de chamados composto por três microsserviços independentes:
 
 - 👤 **Usuário Service** — Gerencia usuários e realiza login, emitindo tokens JWT  
@@ -21,6 +7,21 @@ O **HelpDesk** é um sistema de gestão de chamados composto por três microsser
 - 📧 **Notificação Service** — Envia e-mails para o usuário responsável pelo chamado  
 
 Todos os serviços são containerizados e podem ser executados em **Docker** ou **Kubernetes**.
+
+---
+
+# 📦 Repositórios & Imagens Docker
+
+## GitHub
+- Usuário Service: https://github.com/aoomath/usuario-service  
+- Chamado Service: https://github.com/aoomath/chamado-service  
+- Notificação Service: https://github.com/aoomath/notificacao-service
+
+## Docker Hub (Imagens)
+
+- Usuário Service: [matheusferr/usuario-service](https://hub.docker.com/r/matheusferr/usuario-service)  
+- Chamado Service: [matheusferr/chamado-service](https://hub.docker.com/r/matheusferr/chamado-service)  
+- Notificação Service: [matheusferr/notificacao-service](https://hub.docker.com/r/matheusferr/notificacao-service)  
 
 ---
 
@@ -138,14 +139,6 @@ echo -n "seu-app-token" | base64
 ```
 
 > Sem este secret, o Notificação Service não funcionará corretamente.
-
----
-
-## 🐳 Docker Hub (Imagens)
-
-- Usuário Service: [matheusferr/usuario-service](https://hub.docker.com/r/matheusferr/usuario-service)  
-- Chamado Service: [matheusferr/chamado-service](https://hub.docker.com/r/matheusferr/chamado-service)  
-- Notificação Service: [matheusferr/notificacao-service](https://hub.docker.com/r/matheusferr/notificacao-service)  
 
 ---
 
